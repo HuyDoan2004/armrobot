@@ -1,0 +1,30 @@
+{
+  "robot_ip": "192.168.50.10",
+  "controller": "CB3",
+  "saved_at_utc": "2026-12-04T04:47:43.295208+00:00",
+  "joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "joints_rad": [
+    -0.19586640993227178,
+    -1.1890538374530237,
+    -1.642547909413473,
+    -1.903252903615133,
+    1.530572772026062,
+    0.563940167427063
+  ],
+  "joints_deg_display": [
+    -11.222318637498441,
+    -68.12776649989287,
+    -94.11106285742866,
+    -109.04835872316639,
+    87.69536007473246,
+    32.31139149147173
+  ],
+  "note": "User-defined joint Home; not robot hardware zero"
+}

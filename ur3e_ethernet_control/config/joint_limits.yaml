@@ -1,0 +1,13 @@
+# UR CB3: giới hạn vị trí tham chiếu từ phạm vi cấu hình nhà sản xuất.
+# Controller đang chạy có thể có dải hạn chế hơn: an toàn controller luôn ưu tiên.
+# Nếu có min/max hẹp hơn của thiết bị, nhập vào từng khớp bên dưới.
+controller: CB3
+joints:
+  J1: {min_deg: -363, max_deg: 363}
+  J2: {min_deg: -363, max_deg: 363}
+  J3: {min_deg: -363, max_deg: 363}
+  J4: {min_deg: -363, max_deg: 363}
+  J5: {min_deg: -363, max_deg: 363}
+  # Wrist 3 của CB3 có thể unrestricted; robot đang báo J6 > 360 độ.
+  # Giá trị này KHÔNG bỏ qua bảo vệ của controller.
+  J6: {unrestricted: true}

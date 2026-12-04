@@ -1,0 +1,12 @@
+# MoveIt planning speed configuration.
+# Speed Slider GUI controls execution speed separately.
+# These are operational limits, NOT manufacturer maxima.
+
+home:
+  velocity_scaling: 0.50
+  acceleration_scaling: 0.30
+
+grasp:
+  velocity_scaling: 0.50
+  acceleration_scaling: 0.30
+

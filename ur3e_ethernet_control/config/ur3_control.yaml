@@ -1,0 +1,12 @@
+robot:
+  ip: "192.168.50.10"
+  controller: "CB3"
+  home_file: "config/home.json"
+
+jog:
+  default_step_deg: 0.5
+  max_step_deg: 1.0
+  velocity_rad_s: 0.10
+  acceleration_rad_s2: 0.20
+  goal_tolerance_deg: 0.20
+  timeout_s: 90.0

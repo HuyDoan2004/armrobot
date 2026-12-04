@@ -1,0 +1,71 @@
+grasp_calibration:
+  # Sai số theo phương Z; dương = hạ xuống, âm = nâng lên (mm)
+  vertical_residual_mm: 0.0
+
+  # Bù ngang theo hướng ảnh camera của thuật toán cũ (mm)
+  horizontal_residual_mm: 0.0
+
+  # Hướng bù ngang của thuật toán cũ
+  horizontal_direction: image_left
+
+  # Chiều cao Pre-A so với tâm vật tính toán (mm)
+  pre_grasp_height_mm: 10.0
+
+  # Chiều cao vật dùng cho thuật toán cũ (mm)
+  # Luồng Depth tự tính kích thước vật từ camera
+  object_height_mm: 20.0
+
+  # Bù tọa độ Z của TCP so với tâm vật
+  # Dương = nâng lên, âm = hạ xuống (mm)
+  tcp_center_offset_z_mm: -15.0
+
+  # Tọa độ Z của mặt bàn trong hệ base_link (mm)
+  table_top_z_mm: 0.0
+
+  # Offset hình học điểm thấp nhất của ngàm so với TCP
+  # Dương = thấp hơn TCP, âm = cao hơn TCP
+  # Đã hiệu chỉnh sai số 16.5mm so với giá trị cũ
+  lowest_finger_below_tcp_mm: -11.308
+
+  # Khoảng cách tối thiểu giữa đầu ngàm và mặt bàn (mm)
+  minimum_finger_table_clearance_mm: 2.0
+
+  # Giới hạn tọa độ Z thấp nhất của TCP (mm)
+  min_tcp_z_mm: -4.308
+
+  # Số mẫu hiệu chỉnh thực nghiệm
+  calibration_samples: 1
+
+  # Trạng thái xác nhận hoàn tất hiệu chỉnh
+  calibration_verified: false
+
+  # Cho phép chế độ hạ tự động của thuật toán cũ
+  automatic_descent_enabled: false
+
+  # Bù vị trí theo trục Y của base_link (mm)
+  # Dương = +Y, âm = -Y
+  base_y_offset_mm: 0.0
+
+  # Bù góc xoay TCP quanh trục Z của base_link (độ)
+  # Đổi dấu nếu cần quay theo chiều ngược lại
+  yaw_offset_deg: 8.0
+
+  # Sai số chiều cao từng đo trong thử nghiệm trước
+  # Chỉ lưu thông tin, không trực tiếp điều khiển
+  vertical_adjustment_measured_mm: 33.0
+
+  # Bù vị trí XY về phía camera (mm)
+  depth_camera_offset_mm: 0.0
+
+  # Bù ngang vuông góc với hướng về camera (mm)
+  # Đổi dấu nếu robot dịch chuyển ngược hướng mong muốn
+  depth_lateral_offset_mm: 0.0
+
+  # Khoảng cách hạ thẳng đứng từ Pre-A xuống A (mm)
+  depth_descent_mm: 7.0
+  depth_base_x_offset_mm: -2.585
+  depth_base_y_offset_mm: -1.412
+  depth_yaw_c1_deg: 5.0
+  depth_yaw_c2_deg: 5.0
+  depth_yaw_c3_deg: 9.0
+  depth_yaw_c4_deg: 5.0

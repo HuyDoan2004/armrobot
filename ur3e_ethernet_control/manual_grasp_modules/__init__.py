@@ -1,0 +1,1 @@
+"""Grouped manual grasp modules."""
