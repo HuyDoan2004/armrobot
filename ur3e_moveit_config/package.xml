@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ur3e_moveit_config</name>
+  <version>0.2.0</version>
+  <description>MoveIt 2 configuration for the existing UR3e + fixed gripper workcell in Gazebo</description>
+  <maintainer email="dev@example.com">UR3e workspace</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ur3e_description</exec_depend>
+  <exec_depend>ur3e_gripper_description</exec_depend>
+  
+  <exec_depend>moveit_ros_move_group</exec_depend>
+  <exec_depend>moveit_ros_visualization</exec_depend>
+  <exec_depend>moveit_kinematics</exec_depend>
+  <exec_depend>moveit_planners_ompl</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

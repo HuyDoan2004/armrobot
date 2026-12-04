@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur3e_gripper">
+  <!--
+    REVIEW / VISUALIZATION ONLY - wrist-axis-following test, 2026-11-17.
+
+    User request: (1) wrist_3_link and gripper_base XYZ orientations coincide;
+      (2) the actual gripper mesh rotates with that coordinate frame;
+      (3) keep the upper mounting face at the frame origin;
+      (4) grasp_tcp at the lower small tip.
+
+    Visual indexing adjustment: rotate gripper -45deg about gripper_base +Z,
+    corresponding to clockwise when viewed along the +Z direction.
+
+    IMPORTANT MECHANICS WARNING:
+    Universal Robots wrist_3_link and flange have different axes by design.
+    Orienting the gripper's longitudinal axis parallel to wrist_3_link +Z
+    makes its mounting face perpendicular to the OEM flange face, so this
+    variant is NOT a valid physical bolt-on without a 90deg adapter.
+    For a real flange-to-flange mount, use the previous mechanically aligned
+    version instead, and accept that wrist3 and gripper mesh axes differ.
+    The 0.170m CAD face location is an estimate; confirm it in source CAD.
+  -->
+  <xacro:macro name="ur3e_static_gripper" params="prefix">
+    <xacro:property name="mesh_mount_z" value="0.170"/>
+    <xacro:property name="mesh_tf_yaw" value="${-pi/4}"/>
+
+    <link name="${prefix}gripper_base">
+      <visual>
+        <!-- Mesh follows gripper_base axes; -45deg index about local +Z.
+             Original STL has lower tip z~0 and upper mounting plane z~0.170.
+             Rx(pi) flips STL +Z toward gripper -Z. -->
+        <origin xyz="0 0 ${mesh_mount_z}" rpy="${pi} 0 ${mesh_tf_yaw}"/>
+        <geometry>
+          <mesh filename="package://ur3e_gripper_description/meshes/gripper_static.stl"/>
+        </geometry>
+        <material name="gripper_gray"><color rgba="0.62 0.66 0.70 1"/></material>
+      </visual>
+      <collision>
+        <!-- Coarse envelope, not exact finger/case collision. -->
+        <origin xyz="0 0 ${mesh_mount_z/2.0}" rpy="0 0 ${mesh_tf_yaw}"/>
+        <geometry><box size="0.063 0.063 0.170"/></geometry>
+      </collision>
+      <inertial>
+        <!-- Provisional COM and tensor, rigidly transformed with the STL.
+             These values must be verified before realistic dynamics. -->
+        <origin xyz="-0.0005242914 -0.0005867713 0.0789131700"
+                rpy="${pi} 0 ${mesh_tf_yaw}"/>
+        <mass value="0.11909"/>
+        <inertia ixx="0.0000583679677" ixy="-0.0000000568010" ixz="0.00000219840086"
+                 iyy="0.0000722230001" iyz="-0.0000000075058" izz="0.0000446100322"/>
+      </inertial>
+    </link>
+
+    <!-- Inverse of UR3e factory wrist3->flange fixed rotation:
+         R_wrist_flange = Rz(-pi/2) Ry(-pi/2).
+         Thus R_wrist_gripper = identity. -->
+    <joint name="${prefix}gripper_mount_joint" type="fixed">
+      <parent link="${prefix}flange"/>
+      <child link="${prefix}gripper_base"/>
+      <origin xyz="-0.002 0 0" rpy="${pi/2} 0 ${pi/2}"/>
+    </joint>
+
+    <!-- Reference marker for OEM flange axes, NOT gripper mesh's face. -->
+    <link name="${prefix}gripper_mount"/>
+    <joint name="${prefix}gripper_mount_frame_joint" type="fixed">
+      <parent link="${prefix}gripper_base"/>
+      <child link="${prefix}gripper_mount"/>
+      <origin xyz="0 0 0" rpy="0 ${-pi/2} ${-pi/2}"/>
+    </joint>
+
+    <link name="${prefix}grasp_tcp"/>
+    <joint name="${prefix}grasp_tcp_joint" type="fixed">
+      <parent link="${prefix}gripper_base"/>
+      <child link="${prefix}grasp_tcp"/>
+      <!-- Tip is on wrist_3_link +Z, same axes as gripper_base. -->
+      <origin xyz="0 0 ${mesh_mount_z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+</robot>
+
