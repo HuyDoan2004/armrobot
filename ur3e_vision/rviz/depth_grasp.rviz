@@ -1,0 +1,120 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Alpha: 0.5
+      Cell Size: 0.05
+      Plane Cell Count: 20
+      Color: 100; 100; 100
+      Reference Frame: <Fixed Frame>
+      Value: true
+
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Grasp Geometry
+      Enabled: true
+      Topic:
+        Value: /ur3e_grasp_calibration/markers
+        Depth: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+      Value: true
+
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Object Depth Points
+      Enabled: true
+      Topic:
+        Value: /ur3e_vision/cloud/object
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Style: Points
+      Size (Pixels): 4
+      Size (m): 0.001
+      Alpha: 1
+      Decay Time: 0
+      Position Transformer: XYZ
+      Color Transformer: FlatColor
+      Color: 255; 255; 255
+      Selectable: true
+      Value: true
+
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Top Face Points
+      Enabled: false
+      Topic:
+        Value: /ur3e_vision/cloud/top_face
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Style: Points
+      Size (Pixels): 4
+      Size (m): 0.001
+      Alpha: 1
+      Decay Time: 0
+      Position Transformer: XYZ
+      Color Transformer: FlatColor
+      Color: 255; 220; 0
+      Value: false
+
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Table Points
+      Enabled: false
+      Topic:
+        Value: /ur3e_vision/cloud/table
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Style: Points
+      Size (Pixels): 3
+      Size (m): 0.001
+      Alpha: 0.6
+      Decay Time: 0
+      Position Transformer: XYZ
+      Color Transformer: FlatColor
+      Color: 150; 150; 150
+      Value: false
+
+  Enabled: true
+
+  Global Options:
+    Background Color: 35; 35; 35
+    Fixed Frame: base_link
+    Frame Rate: 30
+
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.35
+      Pitch: 0.85
+      Yaw: 0.8
+      Focal Point:
+        X: -0.24
+        Y: 0.14
+        Z: 0.025
+      Target Frame: base_link
+    Saved: ~
+
+  Value: true
+
+Window Geometry:
+  Width: 1280
+  Height: 800

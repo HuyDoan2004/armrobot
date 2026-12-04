@@ -1,0 +1,15 @@
+ur3e_vision_detector:
+  ros__parameters:
+    pair_wait_sec: 4.0
+    pair_max_age_ms: 250.0
+    debug_fps: 5.0
+    threshold: 0.05
+    min_depth_m: 0.10
+    max_depth_m: 2.00
+    depth_gate_m: 0.03
+    depth_scale_m_per_unit: 0.001  # Verify from RealSense driver; 16UC1 only
+    mask_erode_px: 3
+    max_rgb_depth_dt_ms: 100.0
+    owl_engine: /home/azusa/Documents/AI_jetson/nanoowl/data/owl_image_encoder_patch32.engine
+    sam_image_engine: /home/azusa/Documents/AI_jetson/nanosam/data/resnet18_image_encoder.engine
+    sam_mask_engine: /home/azusa/Documents/AI_jetson/nanosam/data/mobile_sam_mask_decoder.engine
